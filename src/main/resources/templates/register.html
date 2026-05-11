@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+
+<div class="flex min-h-[750px] w-full max-w-6xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+    <!-- LEFT -->
+    <div class="relative hidden w-2/5 flex-col bg-[#1455bb] p-12 text-white lg:flex">
+
+        <!-- LOGO -->
+        <h1 class="text-3xl font-bold">
+            AdvisorHub
+        </h1>
+
+        <div class="mt-24 space-y-6">
+
+            <h1 class="text-5xl font-bold leading-tight tracking-tight">
+                Chắp cánh hành trình học thuật.
+            </h1>
+
+            <p class="text-lg leading-relaxed text-blue-100">
+                Tham gia cộng đồng AdvisorHub để nhận được sự tư vấn chuyên sâu từ các cố vấn học tập hàng đầu và quản lý lộ trình học tập hiệu quả.
+            </p>
+
+        </div>
+
+        <!-- FOOTER BOX -->
+        <div class="mt-auto">
+
+            <div class="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/20">
+
+                    <i data-lucide="shield-check"
+                       class="w-6 h-6 text-white"></i>
+
+                </div>
+
+                <p class="text-sm font-medium">
+                    Môi trường học tập an toàn và chuyên nghiệp.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex flex-1 flex-col justify-center p-8 md:p-16">
+
+        <div class="mx-auto w-full max-w-md space-y-8">
+
+            <!-- TITLE -->
+            <div class="space-y-2">
+
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">
+                    Đăng ký tài khoản
+                </h2>
+
+                <p class="text-slate-500">
+                    Vui lòng điền thông tin để tạo tài khoản Student Portal.
+                </p>
+
+            </div>
+
+            <!-- FORM -->
+            <form th:action="@{/handleRegister}"
+                  th:object="${userDTO}"
+                  method="post"
+                  class="space-y-4">
+
+                <!-- FULL NAME -->
+                <div class="space-y-1.5">
+
+                    <label class="text-sm font-medium text-slate-700">
+                        Họ tên
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <i data-lucide="user"
+                               class="w-5 h-5"></i>
+
+                        </div>
+
+                        <input
+                                type="text"
+                                th:field="*{full_name}"
+                                placeholder="Nguyễn Văn A"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 outline-none focus:border-[#1455bb] focus:ring-2 focus:ring-blue-100 transition-all font-medium">
+
+                    </div>
+
+                    <small class="text-red-500"
+                           th:errors="*{full_name}">
+                    </small>
+
+                </div>
+
+                <!-- USERNAME + PHONE -->
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                    <!-- USERNAME -->
+                    <div class="space-y-1.5">
+
+                        <label class="text-sm font-medium text-slate-700">
+                            Tên đăng nhập
+                        </label>
+
+                        <div class="relative">
+
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                                <i data-lucide="user-round"
+                                   class="w-5 h-5"></i>
+
+                            </div>
+
+                            <input
+                                    type="text"
+                                    th:field="*{username}"
+                                    placeholder="username123"
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 outline-none focus:border-[#1455bb] focus:ring-2 focus:ring-blue-100 transition-all font-medium">
+
+                        </div>
+
+                        <small class="text-red-500"
+                               th:errors="*{username}">
+                        </small>
+
+                    </div>
+
+                    <!-- PHONE -->
+                    <div class="space-y-1.5">
+
+                        <label class="text-sm font-medium text-slate-700">
+                            Số điện thoại
+                        </label>
+
+                        <div class="relative">
+
+                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                                <i data-lucide="phone"
+                                   class="w-5 h-5"></i>
+
+                            </div>
+
+                            <input
+                                    type="text"
+                                    th:field="*{phone}"
+                                    placeholder="0901234567"
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 outline-none focus:border-[#1455bb] focus:ring-2 focus:ring-blue-100 transition-all font-medium">
+
+                        </div>
+
+                        <small class="text-red-500"
+                               th:errors="*{phone}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+                <div class="space-y-1.5">
+
+                    <label class="text-sm font-medium text-slate-700">
+                        Email
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <i data-lucide="mail"
+                               class="w-5 h-5"></i>
+
+                        </div>
+
+                        <input
+                                type="email"
+                                th:field="*{email}"
+                                placeholder="example@student.edu"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 outline-none focus:border-[#1455bb] focus:ring-2 focus:ring-blue-100 transition-all font-medium">
+
+                    </div>
+
+                    <small class="text-red-500"
+                           th:errors="*{email}">
+                    </small>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="space-y-1.5">
+
+                    <label class="text-sm font-medium text-slate-700">
+                        Mật khẩu
+                    </label>
+
+                    <div class="relative">
+
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+
+                            <i data-lucide="lock"
+                               class="w-5 h-5"></i>
+
+                        </div>
+
+                        <input
+                                type="password"
+                                id="password"
+                                th:field="*{password}"
+                                placeholder="********"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-12 outline-none focus:border-[#1455bb] focus:ring-2 focus:ring-blue-100 transition-all font-medium">
+
+                        <button
+                                type="button"
+                                onclick="togglePassword()"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 transition-colors">
+
+                            <i data-lucide="eye"
+                               id="eyeIcon"
+                               class="w-5 h-5"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small class="text-red-500"
+                           th:errors="*{password}">
+                    </small>
+
+                </div>
+
+                <!-- TERMS -->
+                <div class="flex items-start gap-3 py-2">
+                    
+                    <input type="checkbox">
+                    <label for="terms"
+                           class="text-sm text-slate-600 leading-relaxed">
+
+                        Tôi đồng ý với
+
+                        <span class="text-[#1455bb] font-semibold hover:underline cursor-pointer">
+                            Điều khoản dịch vụ
+                        </span>
+
+                        và
+
+                        <span class="text-[#1455bb] font-semibold hover:underline cursor-pointer">
+                            Chính sách bảo mật
+                        </span>
+
+                        của AdvisorHub.
+
+                    </label>
+
+                </div>
+
+                <!-- BUTTON -->
+                <button
+                        type="submit"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1455bb] py-4 text-sm font-bold text-white shadow-lg shadow-blue-200 hover:bg-[#0f4499] active:scale-[0.98] transition-all">
+
+                    <span>Đăng ký</span>
+
+                    <i data-lucide="arrow-right"
+                       class="w-4 h-4"></i>
+
+                </button>
+
+            </form>
+
+            <!-- LOGIN -->
+            <div class="text-center">
+
+                <p class="text-sm text-slate-600 font-medium">
+
+                    Đã có tài khoản?
+
+                    <a th:href="@{/}"
+                       class="text-[#1455bb] font-bold hover:underline">
+
+                        Đăng nhập ngay
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        if (password.type === "password") {
+            password.type = "text";
+        } else {
+            password.type = "password";
+        }
+    }
+</script>
+
+</body>
+</html>

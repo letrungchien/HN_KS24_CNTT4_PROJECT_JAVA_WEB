@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch chờ tư vấn</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40 shadow-sm">
+
+    <!-- LOGO -->
+    <div>
+
+        <h1 class="text-2xl font-bold text-green-800 tracking-tight">
+            AdvisorHub
+        </h1>
+
+        <p class="text-xs text-slate-500">
+            Lecturer Portal
+        </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex items-center gap-4">
+
+        <span class="text-sm font-semibold text-slate-700"
+              th:text="${session.user.full_name}">
+        </span>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200">
+
+            <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                    alt="avatar"
+                    class="w-full h-full object-cover">
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- TOP -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-8">
+
+        <div>
+
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">
+                Danh sách buổi học chờ duyệt 📚
+            </h2>
+
+            <p class="text-slate-500 text-lg">
+                Quản lý các buổi mentoring đang chờ xác nhận từ sinh viên.
+            </p>
+
+        </div>
+
+        <!-- BACK -->
+        <a href="/lecturer/home"
+           class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-3 rounded-2xl font-semibold transition-all hover:no-underline">
+
+            <i data-lucide="arrow-left"
+               class="w-5 h-5"></i>
+
+            Quay lại
+
+        </a>
+
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- TABLE HEADER -->
+        <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-slate-900">
+                    Lịch mentoring
+                </h3>
+
+                <p class="text-slate-500 mt-1">
+                    Danh sách các buổi học đang chờ duyệt.
+                </p>
+
+            </div>
+
+            <div class="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">
+
+                <span th:text="${#lists.size(sessions)}"></span>
+                buổi học
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <thead class="bg-slate-100">
+
+                <tr>
+
+                    <th class="text-left px-8 py-5 text-sm font-bold text-slate-700 uppercase tracking-wider">
+                        Sinh viên
+                    </th>
+
+                    <th class="text-left px-8 py-5 text-sm font-bold text-slate-700 uppercase tracking-wider">
+                        Ngày học
+                    </th>
+
+                    <th class="text-left px-8 py-5 text-sm font-bold text-slate-700 uppercase tracking-wider">
+                        Giờ học
+                    </th>
+
+                    <th class="text-center px-8 py-5 text-sm font-bold text-slate-700 uppercase tracking-wider">
+                        Hành động
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="s : ${sessions}"
+                    class="border-b border-slate-100 hover:bg-slate-50 transition-all">
+
+                    <!-- STUDENT -->
+                    <td class="px-8 py-5">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
+
+                                <i data-lucide="user"
+                                   class="text-green-700 w-5 h-5"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="font-semibold text-slate-900"
+                                   th:text="${s.student.full_name}">
+                                </p>
+
+                                <p class="text-sm text-slate-500">
+                                    Student
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <!-- DATE -->
+                    <td class="px-8 py-5">
+
+                        <div class="flex items-center gap-2 text-slate-700">
+
+                            <i data-lucide="calendar"
+                               class="w-4 h-4 text-slate-400"></i>
+
+                            <span th:text="${s.sessionDate}"></span>
+
+                        </div>
+
+                    </td>
+
+                    <!-- TIME -->
+                    <td class="px-8 py-5">
+
+                        <div class="flex items-center gap-2 text-slate-700">
+
+                            <i data-lucide="clock"
+                               class="w-4 h-4 text-slate-400"></i>
+
+                            <span th:text="${s.startTime}"></span>
+
+                        </div>
+
+                    </td>
+
+                    <!-- ACTION -->
+                    <td class="px-8 py-5 text-center">
+
+                        <a th:href="@{/lecturer/confirm/{id}(id=${s.id})}"
+                           class="inline-flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:no-underline shadow-sm">
+
+                            <i data-lucide="check"
+                               class="w-4 h-4"></i>
+
+                            Duyệt
+
+                        </a>
+                        <a th:href="@{/lecturer/borrowing/add/{id}(id=${s.id})}"
+                           class="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl font-semibold transition-all hover:no-underline shadow-sm">
+
+                            <i data-lucide="package"
+                               class="w-4 h-4"></i>
+
+                            Cho mượn thiết bị
+
+                        </a>
+                    </td>
+
+                </tr>
+
+                <!-- EMPTY -->
+                <tr th:if="${#lists.isEmpty(sessions)}">
+
+                    <td colspan="4"
+                        class="text-center py-16">
+
+                        <div class="flex flex-col items-center">
+
+                            <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+
+                                <i data-lucide="inbox"
+                                   class="w-10 h-10 text-slate-400"></i>
+
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-700 mb-2">
+                                Không có dữ liệu
+                            </h3>
+
+                            <p class="text-slate-500">
+                                Hiện chưa có buổi mentoring nào chờ duyệt.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

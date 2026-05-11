@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Lịch sử tư vấn học tập</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40">
+
+    <!-- LOGO -->
+    <div>
+
+        <h1 class="text-2xl font-bold text-blue-900">
+            AdvisorHub
+        </h1>
+
+    </div>
+
+    <!-- USER -->
+    <div class="flex items-center space-x-4">
+
+        <span class="text-sm font-semibold text-slate-700"
+              th:text="${session.user.full_name}">
+        </span>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200">
+
+            <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                    alt="avatar"
+                    class="w-full h-full object-cover">
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- TOP -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+
+        <div>
+
+            <h2 class="text-4xl font-bold text-slate-900 mb-2">
+                Lịch sử tư vấn 🎓
+            </h2>
+
+            <p class="text-slate-500">
+                Theo dõi toàn bộ lịch sử mentoring, nhận xét và thiết bị đã sử dụng.
+            </p>
+
+        </div>
+
+        <!-- BACK -->
+        <a th:href="@{/student/home}"
+           class="inline-flex items-center gap-2 bg-blue-800 hover:bg-blue-900 text-white px-5 py-3 rounded-xl font-semibold transition-all hover:no-underline">
+
+            <i data-lucide="arrow-left"></i>
+
+            Quay lại
+
+        </a>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="px-8 py-6 border-b border-slate-200 flex items-center justify-between">
+
+            <div>
+
+                <h3 class="text-xl font-bold text-slate-900">
+                    Danh sách buổi tư vấn
+                </h3>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Thông tin đánh giá và lịch sử học tập.
+                </p>
+
+            </div>
+
+            <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl text-sm font-semibold">
+
+                Tổng:
+                <span th:text="${#lists.size(sessions)}"></span>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <!-- HEAD -->
+                <thead class="bg-slate-100">
+
+                <tr>
+
+                    <th class="px-6 py-4 text-left text-sm font-bold text-slate-700">
+                        Ngày học
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-sm font-bold text-slate-700">
+                        Giảng viên
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-sm font-bold text-slate-700">
+                        Nhận xét
+                    </th>
+
+                    <th class="px-6 py-4 text-center text-sm font-bold text-slate-700">
+                        Điểm
+                    </th>
+
+                    <th class="px-6 py-4 text-left text-sm font-bold text-slate-700">
+                        Thiết bị mượn
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <!-- BODY -->
+                <tbody>
+
+                <tr th:each="s : ${sessions}"
+                    class="border-b border-slate-100 hover:bg-slate-50 transition-all">
+
+                    <!-- DATE -->
+                    <td class="px-6 py-5 text-slate-700 font-medium"
+                        th:text="${s.sessionDate}">
+                    </td>
+
+                    <!-- LECTURER -->
+                    <td class="px-6 py-5">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+
+                                <i data-lucide="graduation-cap"
+                                   class="w-5 h-5 text-blue-700"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="font-semibold text-slate-900"
+                                   th:text="${s.lecturer.user.full_name}">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <!-- COMMENT -->
+                    <td class="px-6 py-5 text-slate-600 max-w-sm">
+
+                        <span th:text="${s.evaluation != null ? s.evaluation.comment : 'Chưa có nhận xét'}">
+                        </span>
+
+                    </td>
+
+                    <!-- SCORE -->
+                    <td class="px-6 py-5 text-center">
+
+                        <span th:if="${s.evaluation != null}"
+                              class="inline-flex items-center justify-center bg-green-100 text-green-700 px-4 py-1 rounded-xl text-sm font-bold">
+
+                            <span th:text="${s.evaluation.score}"></span>
+
+                        </span>
+
+                        <span th:if="${s.evaluation == null}"
+                              class="inline-flex items-center justify-center bg-slate-100 text-slate-500 px-4 py-1 rounded-xl text-sm font-semibold">
+
+                            Chưa có điểm
+
+                        </span>
+
+                    </td>
+
+                    <!-- EQUIPMENT -->
+                    <td class="px-6 py-5">
+
+                        <!-- HAS EQUIPMENT -->
+                        <div th:if="${s.borrowingRecord != null}"
+                             class="space-y-2">
+
+                            <div th:each="d : ${s.borrowingRecord.details}"
+                                 class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-2 rounded-xl mr-2 mb-2">
+
+                                <i data-lucide="monitor"
+                                   class="w-4 h-4"></i>
+
+                                <span th:text="${d.equipment.name}"></span>
+
+                                <span class="font-bold">
+                                    x<span th:text="${d.quantity}"></span>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- NO EQUIPMENT -->
+                        <span th:if="${s.borrowingRecord == null}"
+                              class="text-slate-500 italic">
+
+                            Không mượn thiết bị
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <!-- EMPTY -->
+                <tr th:if="${#lists.isEmpty(sessions)}">
+
+                    <td colspan="5"
+                        class="text-center py-16">
+
+                        <div class="flex flex-col items-center justify-center">
+
+                            <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+
+                                <i data-lucide="book-open"
+                                   class="text-slate-400 w-8 h-8"></i>
+
+                            </div>
+
+                            <p class="text-lg font-semibold text-slate-700">
+                                Chưa có lịch sử tư vấn
+                            </p>
+
+                            <p class="text-sm text-slate-500 mt-1">
+                                Các buổi mentoring sẽ hiển thị tại đây.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

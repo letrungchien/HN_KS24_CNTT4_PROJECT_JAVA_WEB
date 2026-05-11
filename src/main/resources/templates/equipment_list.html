@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Quản lý thiết bị</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40 shadow-sm">
+
+    <!-- LOGO -->
+    <div>
+
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+            AdvisorHub
+        </h1>
+
+        <p class="text-xs text-slate-500">
+            Equipment Management
+        </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex items-center gap-4">
+
+        <!-- ADMIN -->
+        <div class="text-right">
+
+            <p class="text-sm font-semibold text-slate-700">
+                Administrator
+            </p>
+
+            <p class="text-xs text-slate-500">
+                System Manager
+            </p>
+
+        </div>
+
+        <!-- AVATAR -->
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200">
+
+            <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                    alt="avatar"
+                    class="w-full h-full object-cover">
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- TOP -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-10">
+
+        <!-- TITLE -->
+        <div>
+
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">
+                Quản lý thiết bị 💻
+            </h2>
+
+            <p class="text-slate-500 text-lg">
+                Theo dõi và quản lý toàn bộ thiết bị trong hệ thống.
+            </p>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="flex gap-4">
+
+            <!-- BACK -->
+            <a href="/admin/home"
+               class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-6 py-3 rounded-2xl font-semibold transition-all hover:no-underline flex items-center gap-2">
+
+                <i data-lucide="arrow-left"
+                   class="w-5 h-5"></i>
+
+                Quay lại
+
+            </a>
+
+            <!-- ADD -->
+            <a href="/equipments/add"
+               class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-2xl font-semibold transition-all hover:no-underline flex items-center gap-2">
+
+                <i data-lucide="plus"
+                   class="w-5 h-5"></i>
+
+                Thêm thiết bị
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE CARD -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="px-8 py-6 border-b border-slate-200 flex items-center justify-between">
+
+            <div>
+
+                <h3 class="text-2xl font-bold text-slate-900">
+                    Danh sách thiết bị
+                </h3>
+
+                <p class="text-slate-500 text-sm mt-1">
+                    Quản lý số lượng và thông tin thiết bị
+                </p>
+
+            </div>
+
+            <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl text-sm font-semibold">
+
+                Tổng:
+                <span th:text="${#lists.size(list)}"></span>
+                thiết bị
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full">
+
+                <!-- HEAD -->
+                <thead class="bg-slate-100">
+
+                <tr>
+
+                    <th class="text-left px-8 py-4 text-sm font-bold text-slate-700">
+                        ID
+                    </th>
+
+                    <th class="text-left px-8 py-4 text-sm font-bold text-slate-700">
+                        Tên thiết bị
+                    </th>
+
+                    <th class="text-left px-8 py-4 text-sm font-bold text-slate-700">
+                        Số lượng
+                    </th>
+
+                    <th class="text-left px-8 py-4 text-sm font-bold text-slate-700">
+                        Mô tả
+                    </th>
+
+                    <th class="text-center px-8 py-4 text-sm font-bold text-slate-700">
+                        Hành động
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <!-- BODY -->
+                <tbody>
+
+                <tr th:each="l : ${list}"
+                    class="border-b border-slate-100 hover:bg-slate-50 transition-all">
+
+                    <!-- ID -->
+                    <td class="px-8 py-5 text-slate-700 font-semibold"
+                        th:text="${l.id}">
+                    </td>
+
+                    <!-- NAME -->
+                    <td class="px-8 py-5">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+
+                                <i data-lucide="monitor"
+                                   class="w-5 h-5 text-blue-700"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="font-semibold text-slate-900"
+                                   th:text="${l.name}">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <!-- QUANTITY -->
+                    <td class="px-8 py-5">
+
+                        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold"
+                              th:text="${l.quantity}">
+                        </span>
+
+                    </td>
+
+                    <!-- DESCRIPTION -->
+                    <td class="px-8 py-5 text-slate-500"
+                        th:text="${l.description}">
+                    </td>
+
+                    <!-- ACTION -->
+                    <td class="px-8 py-5">
+
+                        <div class="flex items-center justify-center gap-3">
+
+                            <!-- EDIT -->
+                            <a th:href="@{|/equipments/edit/${l.id}|}"
+                               class="bg-amber-400 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all hover:no-underline flex items-center gap-2">
+
+                                <i data-lucide="pencil"
+                                   class="w-4 h-4"></i>
+
+                                Sửa
+
+                            </a>
+
+                            <!-- DELETE -->
+                            <a th:href="@{|/equipments/delete/${l.id}|}"
+                               onclick="return confirm('Xác nhận xóa thiết bị này?')"
+                               class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all hover:no-underline flex items-center gap-2">
+
+                                <i data-lucide="trash-2"
+                                   class="w-4 h-4"></i>
+
+                                Xóa
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                <!-- EMPTY -->
+                <tr th:if="${#lists.isEmpty(list)}">
+
+                    <td colspan="5"
+                        class="text-center py-16">
+
+                        <div class="flex flex-col items-center">
+
+                            <div class="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center mb-4">
+
+                                <i data-lucide="package-x"
+                                   class="w-10 h-10 text-slate-400"></i>
+
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-700 mb-2">
+                                Chưa có thiết bị
+                            </h3>
+
+                            <p class="text-slate-500">
+                                Hãy thêm thiết bị mới vào hệ thống.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

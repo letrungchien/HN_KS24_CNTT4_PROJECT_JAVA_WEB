@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Admin Dashboard</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40 shadow-sm">
+
+    <!-- LOGO -->
+    <div>
+
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
+            AdvisorHub
+        </h1>
+
+        <p class="text-xs text-slate-500">
+            Admin Dashboard
+        </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="flex items-center gap-4">
+
+        <!-- ADMIN -->
+        <div class="text-right">
+
+            <p class="text-sm font-semibold text-slate-700">
+                Administrator
+            </p>
+
+            <p class="text-xs text-slate-500">
+                System Manager
+            </p>
+
+        </div>
+
+        <!-- AVATAR -->
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200">
+
+            <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                    alt="avatar"
+                    class="w-full h-full object-cover">
+
+        </div>
+        <form action="/do-logout" method="post">
+
+            <button type="submit"
+                    class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all">
+
+                Đăng xuất
+
+            </button>
+
+        </form>
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- TITLE -->
+    <div class="mb-10">
+
+        <h2 class="text-4xl font-bold text-slate-900 mb-3">
+            Xin chào Admin 👨‍💼
+        </h2>
+
+        <p class="text-slate-500 text-lg">
+            Quản lý hệ thống mentoring, thiết bị và hoạt động học tập.
+        </p>
+
+    </div>
+
+    <!-- ACTION CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        <!-- EQUIPMENT -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col">
+
+            <!-- ICON -->
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-6">
+
+                <i data-lucide="monitor"
+                   class="text-blue-700 w-7 h-7"></i>
+
+            </div>
+
+            <!-- TITLE -->
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">
+                Quản lý thiết bị
+            </h3>
+
+            <!-- DESC -->
+            <p class="text-slate-500 leading-relaxed mb-8 flex-grow">
+                Thêm, sửa, xóa và quản lý danh sách thiết bị hỗ trợ mentoring.
+            </p>
+
+            <!-- BUTTON -->
+            <a href="/equipments/list"
+               class="w-full bg-blue-700 hover:bg-blue-800 text-white text-center py-3 rounded-2xl font-semibold transition-all hover:no-underline">
+
+                Vào quản lý
+
+            </a>
+
+        </div>
+
+        <!-- BORROW REQUEST -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col">
+
+            <!-- ICON -->
+            <div class="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center mb-6">
+
+                <i data-lucide="clipboard-check"
+                   class="text-green-700 w-7 h-7"></i>
+
+            </div>
+
+            <!-- TITLE -->
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">
+                Duyệt yêu cầu mượn
+            </h3>
+
+            <!-- DESC -->
+            <p class="text-slate-500 leading-relaxed mb-8 flex-grow">
+                Xem và xác nhận các yêu cầu mượn thiết bị từ giảng viên và sinh viên.
+            </p>
+
+            <!-- BUTTON -->
+            <a th:href="@{/admin/list}"
+               class="w-full bg-green-700 hover:bg-green-800 text-white text-center py-3 rounded-2xl font-semibold transition-all hover:no-underline">
+
+                Xem yêu cầu
+
+            </a>
+
+        </div>
+
+        <!-- DEPARTMENT -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col">
+
+            <!-- ICON -->
+            <div class="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center mb-6">
+
+                <i data-lucide="building-2"
+                   class="text-amber-600 w-7 h-7"></i>
+
+            </div>
+
+            <!-- TITLE -->
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">
+                Khoa / Ngành
+            </h3>
+
+            <!-- DESC -->
+            <p class="text-slate-500 leading-relaxed mb-8 flex-grow">
+                Theo dõi và quản lý danh mục khoa, ngành học trong hệ thống.
+            </p>
+
+            <!-- BUTTON -->
+            <a th:href="@{/admin/deparment}"
+               class="w-full bg-amber-500 hover:bg-amber-600 text-white text-center py-3 rounded-2xl font-semibold transition-all hover:no-underline">
+
+                Xem danh mục
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-10">
+
+        <!-- LEFT -->
+        <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+
+            <div class="flex items-center justify-between mb-8">
+
+                <h3 class="text-2xl font-bold text-slate-900">
+                    Tổng quan hệ thống
+                </h3>
+
+                <span class="bg-slate-100 text-slate-700 px-4 py-2 rounded-xl text-sm font-semibold">
+                    Admin Panel
+                </span>
+
+            </div>
+
+            <!-- ITEMS -->
+            <div class="space-y-6">
+
+                <!-- ITEM -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50">
+
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+
+                        <i data-lucide="monitor-smartphone"
+                           class="text-blue-700"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4 class="font-bold text-slate-900">
+                            Quản lý thiết bị
+                        </h4>
+
+                        <p class="text-slate-500 text-sm mt-1">
+                            Theo dõi số lượng và trạng thái của toàn bộ thiết bị trong hệ thống.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ITEM -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-slate-50">
+
+                    <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center">
+
+                        <i data-lucide="users"
+                           class="text-green-700"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4 class="font-bold text-slate-900">
+                            Quản lý người dùng
+                        </h4>
+
+                        <p class="text-slate-500 text-sm mt-1">
+                            Theo dõi hoạt động của sinh viên và giảng viên trong hệ thống mentoring.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="bg-slate-900 text-white rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between">
+
+            <!-- BG ICON -->
+            <div class="absolute -right-10 -bottom-10 opacity-10">
+
+                <i data-lucide="shield-check"
+                   class="w-56 h-56"></i>
+
+            </div>
+
+            <div class="relative z-10">
+
+                <span class="inline-block bg-white/10 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                    System
+                </span>
+
+                <h3 class="text-3xl font-bold mb-4 leading-tight">
+                    Quản trị hệ thống mentoring
+                </h3>
+
+                <p class="text-slate-300 leading-relaxed">
+                    Theo dõi, quản lý và vận hành toàn bộ hệ thống mentoring học tập.
+                </p>
+
+            </div>
+
+            <button class="relative z-10 mt-8 bg-white text-slate-900 py-3 rounded-2xl font-bold hover:bg-slate-100 transition-all">
+
+                Dashboard Overview
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

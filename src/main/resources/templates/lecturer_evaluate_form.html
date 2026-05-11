@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Đánh giá sinh viên</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+<!-- HEADER -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-40 shadow-sm">
+
+    <!-- LOGO -->
+    <div>
+
+        <h1 class="text-2xl font-bold text-green-800 tracking-tight">
+            AdvisorHub
+        </h1>
+
+        <p class="text-xs text-slate-500">
+            Lecturer Portal
+        </p>
+
+    </div>
+
+    <!-- USER -->
+    <div class="flex items-center gap-4">
+
+        <span class="text-sm font-semibold text-slate-700"
+              th:text="${session.user.full_name}">
+        </span>
+
+        <div class="w-10 h-10 rounded-full overflow-hidden border border-slate-200">
+
+            <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                    alt="avatar"
+                    class="w-full h-full object-cover">
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- MAIN -->
+<div class="max-w-4xl mx-auto px-6 py-10">
+
+    <!-- TOP -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5 mb-8">
+
+        <div>
+
+            <h2 class="text-4xl font-bold text-slate-900 mb-3">
+                Đánh giá sinh viên ⭐
+            </h2>
+
+            <p class="text-slate-500 text-lg">
+                Thực hiện nhận xét và đánh giá kết quả mentoring.
+            </p>
+
+        </div>
+
+        <!-- BACK -->
+        <button onclick="history.back()"
+                class="inline-flex items-center gap-2 bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-3 rounded-2xl font-semibold transition-all">
+
+            <i data-lucide="arrow-left"
+               class="w-5 h-5"></i>
+
+            Quay lại
+
+        </button>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- HEADER -->
+        <div class="bg-gradient-to-r from-green-800 to-green-600 px-8 py-8 text-white">
+
+            <div class="flex items-center gap-5">
+
+                <!-- ICON -->
+                <div class="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center">
+
+                    <i data-lucide="graduation-cap"
+                       class="w-10 h-10"></i>
+
+                </div>
+
+                <!-- INFO -->
+                <div>
+
+                    <h3 class="text-3xl font-bold"
+                        th:text="${sessio.student.full_name}">
+                    </h3>
+
+                    <p class="text-green-100 mt-2 flex items-center gap-2">
+
+                        <i data-lucide="calendar"
+                           class="w-4 h-4"></i>
+
+                        <span th:text="${sessio.sessionDate}"></span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="p-8">
+
+            <form action="/lecturer/evaluate"
+                  method="post"
+                  class="space-y-6">
+
+                <!-- SESSION ID -->
+                <input type="hidden"
+                       name="sessionId"
+                       th:value="${sessio.id}">
+
+                <!-- COMMENT -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Nhận xét
+                    </label>
+
+                    <div class="relative">
+
+                        <i data-lucide="message-square"
+                           class="absolute left-4 top-4 text-slate-400 w-5 h-5"></i>
+
+                        <textarea
+                                name="comment"
+                                rows="5"
+                                class="w-full rounded-2xl border border-slate-300 bg-slate-50 py-4 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"
+                                placeholder="Nhập nhận xét về buổi mentoring..."></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- SCORE -->
+                <div>
+
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">
+                        Điểm đánh giá
+                    </label>
+
+                    <div class="relative">
+
+                        <i data-lucide="star"
+                           class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5"></i>
+
+                        <input type="number"
+                               name="score"
+                               min="0"
+                               max="10"
+                               class="w-full rounded-2xl border border-slate-300 bg-slate-50 py-3 pl-12 pr-4 focus:outline-none focus:ring-2 focus:ring-green-500"
+                               placeholder="Nhập điểm">
+
+                    </div>
+
+                </div>
+                <!-- BUTTON -->
+                <button type="submit"
+                        class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-4 rounded-2xl transition-all shadow-sm hover:shadow-lg flex items-center justify-center gap-2">
+
+                    <i data-lucide="check-circle"
+                       class="w-5 h-5"></i>
+
+                    Hoàn tất đánh giá
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
